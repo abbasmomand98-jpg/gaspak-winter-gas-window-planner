@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GasPak — Winter Gas Window Planner &amp; LPG Price Spotter (UX Concept)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">G</span> GasPak</div>
+  <p class="tagline">8 hours of gas. 16 hours of guessing. — Winter gas window planner &amp; LPG price spotter for Pakistan</p>
+  <p class="sample-note">SAMPLE DATA — every person, value and date shown here is invented for this UX concept demo. These are NOT real payments. The three gas windows (6:30–9:00 AM, 12:00–2:30 PM, 6:00–9:00 PM), the LPG prices and the 1199 helpline are verified real facts (6 Dec 2026). Always check the live schedule with SNGPL or SSGC before you plan a meal.</p>
+</header>
+
+<nav class="tabs" aria-label="GasPak sections">
+  <button id="tab-status" class="tab-btn active" data-tab="status">Live Gas</button>
+  <button id="tab-planner" class="tab-btn" data-tab="planner">Cook Planner</button>
+  <button id="tab-checker" class="tab-btn" data-tab="checker">LPG Checker</button>
+  <button id="tab-spotter" class="tab-btn" data-tab="spotter">Spotter</button>
+</nav>
+
+<main>
+  <!-- Live gas status -->
+  <section class="card" id="section-status">
+    <p class="eyebrow">LIVE GAS STATUS — 6 DEC 2026 · SNGPL &amp; SSGC</p>
+    <h2>Is the gas on? Right now. To the minute.</h2>
+    <p class="hint">Winter 2026–27: homes get gas in three windows only — 6:30–9:00 AM, 12:00–2:30 PM, 6:00–9:00 PM. Eight hours on, sixteen hours off, in force since 4 Nov 2026. The status below reads your clock against those windows.</p>
+    <div id="status-now"></div>
+    <div id="status-countdown"></div>
+    <h3>Today's 3 windows</h3>
+    <div id="status-windows"></div>
+    <div class="alert warn"><strong>NO NIGHT WINDOW — LAST WINDOW ENDS 9:00 PM</strong><p>Gas complaints: call 1199 — the SNGPL and SSGC helpline. Some areas are worse — Mansehra sees 4–5 unannounced cuts a day; Islamabad/Rawalpindi were cut to 6 hours in October. SNGPL winter demand roughly doubles, ~550 to ~1,100 mmcfd.</p></div>
+    <p id="status-note" class="hint"></p>
+    <div class="alert ok"><strong>AYESHA BIBI, 42, LAHORE — COOKS FOR A FAMILY OF 6</strong><p>Illustrative proto-persona — a design hypothesis, not an interviewed participant. At 7:12 AM the gas is ON with 1h 48m left in the morning window — breakfast window, 2h 30m. Cook now.</p></div>
+  </section>
+
+  <!-- Cook planner -->
+  <section class="card" id="section-planner" style="display:none">
+    <p class="eyebrow">COOK PLANNER — AYESHA BIBI, 42 · LAHORE · 6 DEC 2026</p>
+    <h2>Cook inside the window.</h2>
+    <p class="hint">Dinner (salan + roti) needs 1h 45m. The evening window is 6:00–9:00 PM, so the planner slots dinner 6:30–8:15 PM with a 7:00 PM reminder to start the roti. Start dinner at 8:15 PM and the gas cuts at 9:00 PM mid-cook. Plan any meal below and see if it fits.</p>
+    <h3>Today's cook plan</h3>
+    <div id="plan-meals"></div>
+    <h3>Plan a meal — will it fit?</h3>
+    <div class="verify-row">
+      <label>Meal
+        <select id="plan-meal">
+          <option value="0" selected>Breakfast — Chai + paratha (45m)</option>
+          <option value="1">Lunch — Daal + chawal (1h 15m)</option>
+          <option value="2">Dinner — Salan + roti (1h 45m)</option>
+        </select>
+      </label>
+      <label>Start time
+        <input id="plan-start" type="time" value="18:30">
+      </label>
+      <button id="plan-btn">Will it fit?</button>
+    </div>
+    <div id="plan-result"></div>
+    <p id="plan-note" class="hint"></p>
+    <div class="alert risk"><strong>STARTING DINNER AT 8:15 PM? GAS CUTS AT 9:00 PM MID-COOK</strong><p>Dinner needs 1h 45m. Start at 8:15 PM and the gas goes off at 9:00 PM with the roti half done. Start by 7:15 PM at the latest.</p></div>
+  </section>
+
+  <!-- LPG checker -->
+  <section class="card" id="section-checker" style="display:none">
+    <p class="eyebrow">LPG PRICE CHECKER — MOZANG, LAHORE · 6 DEC 2026</p>
+    <h2>What did the shop really charge you?</h2>
+    <p class="hint">Ayesha's shop in Mozang, Lahore charged Rs 6,000 for an 11.8 kg cylinder — Rs 508/kg. The last official maximum was Rs 3,470 (Rs 294.08/kg, Nov 2026). December 2026 has no official consumer price or ceiling at all — OGRA notifies the producer price only (Rs 211.96/kg). Enter what your shop charged below.</p>
+    <h3>Check a cylinder price</h3>
+    <div class="verify-row">
+      <label>What the shop charged (Rs, 11.8 kg cylinder)
+        <input id="check-price" type="number" value="6000" min="1" step="10">
+      </label>
+      <button id="check-btn">Check this price</button>
+    </div>
+    <div id="check-result"></div>
+    <p id="check-summary" class="hint"></p>
+    <h3>How long does a cylinder last you?</h3>
+    <p class="hint">A family of 6 uses ~0.55 kg of LPG a day, so an 11.8 kg cylinder lasts ~21 days — ~1.43 cylinders a month. At the shop rate of Rs 6,000 that is ~Rs 8,571/month; at the last official max of Rs 3,470 it is ~Rs 4,957/month — Rs 3,614 extra a month, ~Rs 43,400 extra a year.</p>
+    <div class="verify-row">
+      <label>People in your household
+        <input id="est-size" type="number" value="6" min="1" step="1">
+      </label>
+      <label>Cylinder price at your shop (Rs)
+        <input id="est-price" type="number" value="6000" min="1" step="10">
+      </label>
+      <button id="est-btn">Work out my cost</button>
+    </div>
+    <div id="est-result"></div>
+    <h3>Three sample households</h3>
+    <div id="households-list"></div>
+    <div class="alert ok"><strong>REPORT OVERCHARGING — CALL 1199</strong><p>SNGPL and SSGC complaint helpline. Keep the receipt, and report a shop that charges Rs 500–650/kg.</p></div>
+  </section>
+
+  <!-- Spotter -->
+  <section class="card" id="section-spotter" style="display:none">
+    <p class="eyebrow">SPOTTER — 8 TRAPS · GAS QUIZ</p>
+    <h2>Spot the trap. Before you pay.</h2>
+    <p class="hint">Ayesha Bibi, 42, Lahore — the gas went off mid-roti. Again. Is Rs 6,000 for a cylinder fair? Will the gas come back tonight? Test yourself on the eight traps every gas user should know, then check the full list.</p>
+    <h3>The gas trap — true or false?</h3>
+    <p class="hint">Eight statements. Call each one true or false, then check your score. 8 of 8 right means you know the traps before you pay a rupee of LPG wrong.</p>
+    <div id="quiz-list"></div>
+    <div class="verify-row">
+      <button id="quiz-btn">Check my score</button>
+    </div>
+    <div id="quiz-result"></div>
+    <h3>All 8 traps</h3>
+    <div id="flags-list"></div>
+    <h3>Heater safety — read this first</h3>
+    <div class="alert risk"><strong>NEVER SLEEP WITH AN UNVENTED GAS HEATER ON</strong><p>An unvented gas heater indoors overnight is a carbon-monoxide risk. Keep a window cracked. If you smell gas, open windows, turn off the regulator — no switches, no matches — and call 1199.</p></div>
+    <h3>Know your gas</h3>
+    <div id="facts-strip"></div>
+    <h3>Before you pay — 6 checks</h3>
+    <div id="checklist-list"></div>
+    <p id="checklist-progress"></p>
+    <div class="alert ok"><strong>KNOW THE TRAPS. CALL 1199.</strong><p>This demo is a guide, not SNGPL, SSGC or OGRA. December 2026 has no official LPG consumer price — a shop claiming a "December official rate" is inventing one. The last official maximum was Rs 294.08/kg (Nov 2026).</p></div>
+  </section>
+
+  <button id="reset-demo" class="secondary">Reset demo data</button>
+</main>
+
+<footer>
+  <p>GasPak is an unofficial UX concept by Muhammad Abbas Khan — not SNGPL, SSGC or OGRA, and not affiliated with any utility named here. All people, values and dates are sample data. The three gas windows, the LPG prices (last official maximum Rs 294.08/kg, Nov 2026; producer price Rs 211.96/kg from 1 Dec 2026) and the 1199 helpline are verified real facts — always check the live schedule with SNGPL or SSGC before you plan a meal.</p>
+  <p>Available for new projects: abbasmomand98@gmail.com</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
